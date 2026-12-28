@@ -1,22 +1,37 @@
-from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify
+import os
+from flask import Flask, Response, render_template, request, redirect, url_for, session, flash, jsonify
 from flask_mysqldb import MySQL
 import MySQLdb.cursors
 from datetime import datetime, timedelta
 
 
 app = Flask(__name__)
-app.secret_key = 'your_secret_key'
+app.secret_key = os.environ.get('SECRET_KEY', 'your_secret_key')
 
-app.config['MYSQL_HOST'] = 'localhost'
-app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = ''
-app.config['MYSQL_DB'] = 'intpt_easms'
+app.config['MYSQL_HOST'] = os.environ.get('DB_HOST', 'localhost')
+app.config['MYSQL_PORT'] = int(os.environ.get('DB_PORT', 3306))
+app.config['MYSQL_USER'] = os.environ.get('DB_USER', 'root')
+app.config['MYSQL_PASSWORD'] = os.environ.get('DB_PASS', '')
+app.config['MYSQL_DB'] = os.environ.get('DB_NAME', 'intpt_easms')
+if os.environ.get('DB_SSL', '').lower() == 'true':
+    app.config['MYSQL_CUSTOM_OPTIONS'] = {
+        'ssl': {'ca': os.environ.get('DB_SSL_CA', '/etc/ssl/certs/ca-certificates.crt')}
+    }
 
 mysql = MySQL(app)
 
+@app.after_request
+def add_noindex_headers(response):
+    response.headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive, nosnippet'
+    return response
+
+@app.route('/robots.txt')
+def robots_txt():
+    return Response("User-agent: *\nDisallow: /\n", mimetype='text/plain')
+
 @app.route('/')
 def home():
-    return render_template('login.html')
+    return render_template('Login.html')
 
 @app.route('/login', methods=['GET','POST'])
 def login():
@@ -55,7 +70,7 @@ def login():
         finally:
             cursor.close()
             
-    return render_template('login.html')
+    return render_template('Login.html')
 
 @app.route('/dashboard/<int:employee_id>')
 def dashboard(employee_id):

@@ -174,26 +174,26 @@
 <body>
   <div class="sidebar-container">
     <div class="sidebar-header">
-      <img src="images/logo_employee.png" alt="EASMS Logo" class="sidebar-logo-img" />
+      <img src="{{ url_for('static', filename='images/logo_employee.png') }}" alt="EASMS Logo" class="sidebar-logo-img" />
       <div class="nav-links">
         <a class="nav-link" href="{{ url_for('dashboard', employee_id=session['user_id']) }}">
-          <img src="images/dashboard.png" />
+          <img src="{{ url_for('static', filename='images/dashboard.png') }}" />
           <span>Dashboard</span>
         </a>
         <div class="nav-section-title">Management</div>
         <a class="nav-link" href="{{ url_for('attendance', employee_id=session['user_id']) }}">
-          <img src="images/attendance.png" alt="Attendance" />
+          <img src="{{ url_for('static', filename='images/attendance.png') }}" alt="Attendance" />
           <span>Attendance</span>
         </a>
         <a class="nav-link" href="{{ url_for('salary', employee_id=session['user_id']) }}">
-          <img src="images/salary.png" alt="Salary" />
+          <img src="{{ url_for('static', filename='images/salary.png') }}" alt="Salary" />
           <span>Salary</span>
         </a>
       </div>
     </div>
     <div class="logout-section">
       <a class="logout-link" href="{{ url_for('home') }}">
-        <img src="images/logout.png" alt="Exit Admin" />
+        <img src="{{ url_for('static', filename='images/logout.png') }}" alt="Exit Admin" />
         <span>Log out</span>
       </a>
     </div>

@@ -259,14 +259,14 @@
 
   <div class="navbar">
     <div class="navbar-left">
-      <img src="images/logo_admin.png" alt="EASMS Logo" class="logo-img" />
+      <img src="{{ url_for('static', filename='images/logo_admin.png') }}" alt="EASMS Logo" class="logo-img" />
     </div>
     <div class="navbar-menu">
-      <a href="{{ url_for('admin_dashboard', admin_id=admin_id) }}"><img src="images/dashboard.png" alt="Dashboard Icon"/> Dashboard</a>
-      <a href="{{ url_for('admin_attendance', admin_id=admin_id) }}"><img src="images/attendance.png" alt="Attendance Icon"/> Attendance</a>
-      <a href="{{ url_for('admin_salary', admin_id=admin_id) }}"><img src="images/salary.png" alt="Salary Icon"/> Salary</a>
-      <a href="{{ url_for('admin_employee_data', admin_id=admin_id) }}"><img src="images/employee.png" alt="Employee Icon"/> Employee</a>
-      <a href="{{ url_for('home') }}"><img src="images/logout.png" alt="Exit Admin"/> Log out</a>
+      <a href="{{ url_for('admin_dashboard', admin_id=admin_id) }}"><img src="{{ url_for('static', filename='images/dashboard.png') }}" alt="Dashboard Icon"/> Dashboard</a>
+      <a href="{{ url_for('admin_attendance', admin_id=admin_id) }}"><img src="{{ url_for('static', filename='images/attendance.png') }}" alt="Attendance Icon"/> Attendance</a>
+      <a href="{{ url_for('admin_salary', admin_id=admin_id) }}"><img src="{{ url_for('static', filename='images/salary.png') }}" alt="Salary Icon"/> Salary</a>
+      <a href="{{ url_for('admin_employee_data', admin_id=admin_id) }}"><img src="{{ url_for('static', filename='images/employee.png') }}" alt="Employee Icon"/> Employee</a>
+      <a href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='images/logout.png') }}" alt="Exit Admin"/> Log out</a>
     </div>
   </div>
 
@@ -378,7 +378,7 @@
 
   <script>
     let selectedRow = null;
-const adminId = { admin_id, tojson };
+const adminId = {{ admin_id | tojson }};
 
 
     function showMessage(message, type) {

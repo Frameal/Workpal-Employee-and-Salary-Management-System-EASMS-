@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>WorkPal Login</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>WorkPal Login (Portfolio Demo)</title>
   <style>
     * {
       box-sizing: border-box;
@@ -92,11 +93,56 @@
       text-align: center;
       margin-bottom: 20px;
     }
+
+    .demo-banner {
+      background-color: #fdecd2;
+      border: 1px dashed #e78f77;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      color: #5a4a42;
+      text-align: center;
+    }
+
+    .demo-login-box {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #f0dfd0;
+      text-align: center;
+      font-size: 12px;
+      color: #767272;
+    }
+
+    .demo-btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .demo-btn {
+      flex: 1;
+      padding: 9px;
+      background-color: #e78f77;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .demo-btn:hover {
+      background-color: #d67966;
+    }
   </style>
 </head>
 <body>
   <div class="login-container">
-<img src="images/logo_login.png" alt="EASMS logo" style="display: block; margin: 0 auto 30px; max-width: 150px; height: auto;">
+    <div class="demo-banner">
+      <strong>Portfolio Demo Only</strong> — Sample Employee &amp; Payroll Management System
+    </div>
+<img src="{{ url_for('static', filename='images/logo_login.png') }}" alt="EASMS logo" style="display: block; margin: 0 auto 30px; max-width: 150px; height: auto;">
     {% with messages = get_flashed_messages() %}
       {% if messages %}
         <div class="flash-message">
@@ -121,12 +167,27 @@
       </div>
       <button type="submit" class="login-button">Login</button>
     </form>
+
+    <div class="demo-login-box">
+      <div><strong>Quick Demo Access:</strong></div>
+      <div class="demo-btn-row">
+        <button type="button" class="demo-btn" onclick="demoLogin('admin', 'admin')">Admin Demo</button>
+        <button type="button" class="demo-btn" onclick="demoLogin('Jerecho', 'Framil')">Employee Demo</button>
+      </div>
+      <div style="margin-top: 8px;">Admin: <code>admin</code> / <code>admin</code> &nbsp;|&nbsp; Employee: <code>Jerecho</code> / <code>Framil</code></div>
+    </div>
   </div>
 
   <script>
     function togglePassword() {
       const passwordField = document.getElementById("password");
       passwordField.type = passwordField.type === "password" ? "text" : "password";
+    }
+
+    function demoLogin(u, p) {
+      document.getElementById("username").value = u;
+      document.getElementById("password").value = p;
+      document.querySelector("form").submit();
     }
   </script>
 </body>

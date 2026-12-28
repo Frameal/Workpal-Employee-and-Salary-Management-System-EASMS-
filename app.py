@@ -809,6 +809,7 @@ def get_all_payroll(admin_id):
             SELECT 
                 p.payroll_id,
                 p.employee_id,
+                CONCAT(e.first_name, ' ', e.last_name) AS employee_name,
                 e.last_name,
                 p.total_hours,
                 p.total_overtime_hours,
@@ -861,6 +862,7 @@ def search_payroll(admin_id):
             SELECT 
                 p.payroll_id,
                 p.employee_id,
+                CONCAT(e.first_name, ' ', e.last_name) AS employee_name,
                 e.last_name,
                 p.total_hours,
                 p.total_overtime_hours,
@@ -880,16 +882,17 @@ def search_payroll(admin_id):
             WHERE p.employee_id = %s
         """, (employee_id,))
         
-        payroll_record = cursor.fetchone()
+        payroll_records = cursor.fetchall()
         
-        if not payroll_record:
+        if not payroll_records:
             return jsonify({'success': False, 'message': 'No payroll record found for this employee'})
         
-        for key, value in payroll_record.items():
-            if hasattr(value, '__float__'): 
-                payroll_record[key] = float(value)
+        for record in payroll_records:
+            for key, value in record.items():
+                if hasattr(value, '__float__'): 
+                    record[key] = float(value)
         
-        return jsonify({'success': True, 'data': payroll_record})
+        return jsonify({'success': True, 'data': payroll_records})
         
     except Exception as e:
         return jsonify({'success': False, 'message': str(e)})
